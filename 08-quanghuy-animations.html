@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Animations & Transforms</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom right, #1b2845, #141726 70%);
+      background-color: #151828;
+      color: #c5cbe3;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 64px;
+      padding: 50px 24px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 1044px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e2e8f0;
+      border-left: 4px solid #38ef7d;
+      padding-left: 12px;
+      line-height: 1.3;
+    }
+
+    /* ==========================================
+       BÀI 1: CÁC HIỆU ỨNG ANIMATION ĐANG CHẠY
+       ========================================== */
+    .anim-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 48px 40px;
+      width: 100%;
+    }
+
+    .anim-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      row-gap: 54px;
+      column-gap: 32px;
+      justify-items: center;
+      align-items: end;
+    }
+
+    .anim-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .shape {
+      width: 100px;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .square {
+      border-radius: 16px;
+    }
+
+    .circle {
+      border-radius: 50%;
+    }
+
+    .label-text {
+      font-size: 14px;
+      color: #9ba3c2;
+      text-align: center;
+    }
+
+    /* 1. Bounce */
+    .bounce-box {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      animation: bounce 1s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25px); }
+    }
+
+    /* 2. Pulse */
+    .pulse-box {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.18); opacity: 0.75; }
+    }
+
+    /* 3. Spin */
+    .spin-box {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      animation: spin 2s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 4. Slide (di chuyển ngang) */
+    .slide-box {
+      background: linear-gradient(135deg, #fa709a, #fee140);
+      animation: slide 2s ease-in-out infinite;
+    }
+    @keyframes slide {
+      0%, 100% { transform: translateX(-25px); opacity: 0.45; }
+      50% { transform: translateX(25px); opacity: 1; }
+    }
+
+    /* 5. Color (đổi màu nền) */
+    .color-box {
+      animation: colorChange 4s ease infinite;
+    }
+    @keyframes colorChange {
+      0%, 100% { background-color: #667eea; }
+      25%  { background-color: #f5576c; }
+      50%  { background-color: #fee140; }
+      75%  { background-color: #38ef7d; }
+    }
+
+    /* 6. Shake (rung lắc) */
+    .shake-box {
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      animation: shake 0.5s ease-in-out infinite;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    /* 7. Float (float + glow) */
+    .float-box {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+      color: #0f172a;
+      animation: floatGlow 2s ease-in-out infinite;
+    }
+    @keyframes floatGlow {
+      0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 5px 15px rgba(56, 239, 125, 0.35);
+      }
+      50% {
+        transform: translateY(-16px);
+        box-shadow: 0 15px 35px rgba(56, 239, 125, 0.85);
+      }
+    }
+
+    /* 8. Loading Spinner */
+    .spinner-wrap {
+      width: 100px;
+      height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .spinner {
+      width: 64px;
+      height: 64px;
+      border: 5px solid rgba(255, 255, 255, 0.12);
+      border-top-color: #38ef7d;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* ==========================================
+       BÀI 2: CÁC HIỆU ỨNG TRANSFORM (HOVER)
+       ========================================== */
+    .transform-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      width: 100%;
+    }
+
+    .transform-card {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 22px;
+      cursor: pointer;
+      perspective: 600px;
+    }
+
+    .t-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      user-select: none;
+    }
+
+    .t-label {
+      font-size: 14px;
+      color: #a4acc9;
+      text-align: center;
+    }
+
+    /* 1. Scale */
+    .scale-box {
+      background: linear-gradient(135deg, #6375e8, #7852c2);
+    }
+    .transform-card:hover .scale-box {
+      transform: scale(1.35);
+    }
+
+    /* 2. Rotate */
+    .rotate-box {
+      background: linear-gradient(135deg, #ea84db, #f9627d);
+    }
+    .transform-card:hover .rotate-box {
+      transform: rotate(45deg);
+    }
+
+    /* 3. Translate */
+    .translate-box {
+      background: linear-gradient(135deg, #3ba3f8, #1de2ff);
+    }
+    .transform-card:hover .translate-box {
+      transform: translateY(-25px);
+    }
+
+    /* 4. Skew */
+    .skew-box {
+      background: linear-gradient(135deg, #43e67b, #2be5b6);
+    }
+    .transform-card:hover .skew-box {
+      transform: skewX(-15deg);
+    }
+
+    /* 5. Combined */
+    .combined-box {
+      background: linear-gradient(135deg, #f36c7e, #fdd247);
+      font-size: 13px;
+    }
+    .transform-card:hover .combined-box {
+      transform: scale(1.2) rotate(15deg) translateY(-15px);
+    }
+
+    /* 6. 3D Flip */
+    .flip-box {
+      background: linear-gradient(135deg, #9895d3, #e6b8df);
+    }
+    .transform-card:hover .flip-box {
+      transform: rotateY(180deg);
+    }
+
+    /* Responsive cho các kích thước màn hình */
+    @media (max-width: 960px) {
+      .anim-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .transform-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .anim-grid {
+        grid-template-columns: 1fr;
+      }
+      .transform-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BÀI 1: CSS ANIMATIONS -->
+  <section class="section-block">
+    <h2 class="section-title">Phần 1: +Các hiệu ứng Animation đang chạy</h2>
+    <div class="anim-card">
+      <div class="anim-grid">
+        <div class="anim-item">
+          <div class="shape square bounce-box">Bounce</div>
+          <span class="label-text">bounce</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape circle pulse-box">Pulse</div>
+          <span class="label-text">pulse</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape square spin-box">Spin</div>
+          <span class="label-text">rotate 360°</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape square slide-box">Slide</div>
+          <span class="label-text">di chuyển ngang</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape square color-box">Color</div>
+          <span class="label-text">đổi màu nền</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape square shake-box">Shake</div>
+          <span class="label-text">rung lắc</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="shape circle float-box">Float</div>
+          <span class="label-text">float + glow</span>
+        </div>
+
+        <div class="anim-item">
+          <div class="spinner-wrap">
+            <div class="spinner"></div>
+          </div>
+          <span class="label-text">loading spinner</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÀI 2: CSS TRANSFORMS -->
+  <section class="section-block">
+    <h2 class="section-title">Phần 2:Các hiệu ứng Transform (Hover)</h2>
+    <div class="transform-grid">
+      <div class="transform-card">
+        <div class="t-box scale-box">Scale</div>
+        <span class="t-label">scale(1.35)</span>
+      </div>
+
+      <div class="transform-card">
+        <div class="t-box rotate-box">Rotate</div>
+        <span class="t-label">rotate(45deg)</span>
+      </div>
+
+      <div class="transform-card">
+        <div class="t-box translate-box">Translate</div>
+        <span class="t-label">translateY(-25px)</span>
+      </div>
+
+      <div class="transform-card">
+        <div class="t-box skew-box">Skew</div>
+        <span class="t-label">skewX(-15deg)</span>
+      </div>
+
+      <div class="transform-card">
+        <div class="t-box combined-box">Combined</div>
+        <span class="t-label">scale + rotate + translate</span>
+      </div>
+
+      <div class="transform-card">
+        <div class="t-box flip-box">3D Flip</div>
+        <span class="t-label">rotateY(180deg)</span>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
